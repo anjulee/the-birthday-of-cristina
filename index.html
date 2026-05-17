@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Cristina! 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --amber: #EF9F27;
+    --amber-light: #FAEEDA;
+    --amber-dark: #633806;
+    --coral: #D85A30;
+    --coral-light: #FAECE7;
+    --purple: #7F77DD;
+    --purple-light: #EEEDFE;
+    --purple-dark: #26215C;
+    --pink: #D4537E;
+    --pink-light: #FBEAF0;
+    --teal: #1D9E75;
+    --teal-light: #E1F5EE;
+    --blue: #378ADD;
+    --blue-light: #E6F1FB;
+    --green: #639922;
+    --green-light: #EAF3DE;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #FFF9F3;
+    min-height: 100vh;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  /* Confetti dots background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle, #FAC775 2px, transparent 2px),
+      radial-gradient(circle, #F4C0D1 2px, transparent 2px),
+      radial-gradient(circle, #CEC5F6 2px, transparent 2px),
+      radial-gradient(circle, #9FE1CB 2px, transparent 2px),
+      radial-gradient(circle, #B5D4F4 2px, transparent 2px);
+    background-size: 80px 80px, 70px 70px, 60px 60px, 90px 90px, 75px 75px;
+    background-position: 10px 10px, 40px 20px, 20px 50px, 55px 35px, 30px 65px;
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 4rem;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .header .eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 10px;
+  }
+
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 7vw, 3.6rem);
+    font-weight: 700;
+    color: var(--purple-dark);
+    line-height: 1.1;
+  }
+
+  .header h1 em {
+    font-style: italic;
+    color: var(--pink);
+  }
+
+  .header .subtitle {
+    font-size: 14px;
+    color: #888;
+    margin-top: 10px;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+  }
+
+  .header .flowers {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 16px;
+    font-size: 22px;
+  }
+
+  .flowers span { display: inline-block; animation: sway 3s ease-in-out infinite; }
+  .flowers span:nth-child(1) { animation-delay: 0s; }
+  .flowers span:nth-child(2) { animation-delay: 0.3s; }
+  .flowers span:nth-child(3) { animation-delay: 0.6s; }
+  .flowers span:nth-child(4) { animation-delay: 0.9s; }
+  .flowers span:nth-child(5) { animation-delay: 1.2s; }
+
+  @keyframes sway {
+    0%, 100% { transform: rotate(-8deg) scale(1); }
+    50% { transform: rotate(8deg) scale(1.15); }
+  }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    padding-left: 56px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(
+      180deg,
+      #FAC775 0%,
+      #F4C0D1 15%,
+      #CEC5F6 30%,
+      #F5C4B3 45%,
+      #9FE1CB 60%,
+      #B5D4F4 75%,
+      #F4C0D1 88%,
+      #FAC775 100%
+    );
+    border-radius: 2px;
+  }
+
+  .item {
+    position: relative;
+    margin-bottom: 1.75rem;
+    animation: fadeRight 0.6s ease both;
+  }
+
+  .item:nth-child(1)  { animation-delay: 0.1s; }
+  .item:nth-child(2)  { animation-delay: 0.2s; }
+  .item:nth-child(3)  { animation-delay: 0.3s; }
+  .item:nth-child(4)  { animation-delay: 0.4s; }
+  .item:nth-child(5)  { animation-delay: 0.5s; }
+  .item:nth-child(6)  { animation-delay: 0.6s; }
+  .item:nth-child(7)  { animation-delay: 0.7s; }
+  .item:nth-child(8)  { animation-delay: 0.8s; }
+  .item:nth-child(9)  { animation-delay: 0.9s; }
+  .item:nth-child(10) { animation-delay: 1.0s; }
+
+  .dot {
+    position: absolute;
+    left: -43px;
+    top: 8px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2.5px solid;
+    background: white;
+  }
+
+  .card {
+    background: white;
+    border-radius: 16px;
+    padding: 1rem 1.25rem;
+    border: 1px solid rgba(0,0,0,0.06);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    border-radius: 16px 0 0 16px;
+  }
+
+  .card:hover {
+    transform: translateX(4px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.09);
+  }
+
+  .time-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: #1a1a2e;
+    line-height: 1.3;
+  }
+
+  .card-note {
+    font-size: 12.5px;
+    font-weight: 300;
+    margin-top: 4px;
+    opacity: 0.8;
+  }
+
+  .badges {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.03em;
+  }
+
+  /* Color themes per item */
+  .amber  .dot { background: #FAC775; border-color: #EF9F27; }
+  .amber  .card::before { background: #FAC775; }
+  .amber  .time-label { color: #854F0B; }
+  .amber  .card-note { color: #BA7517; }
+
+  .blue   .dot { background: #B5D4F4; border-color: #378ADD; }
+  .blue   .card::before { background: #B5D4F4; }
+  .blue   .time-label { color: #185FA5; }
+  .blue   .card-note { color: #185FA5; }
+
+  .green  .dot { background: #C0DD97; border-color: #639922; }
+  .green  .card::before { background: #C0DD97; }
+  .green  .time-label { color: #3B6D11; }
+  .green  .card-note { color: #3B6D11; }
+
+  .purple .dot { background: #CEC5F6; border-color: #7F77DD; }
+  .purple .card::before { background: #CEC5F6; }
+  .purple .time-label { color: #534AB7; }
+  .purple .card-note { color: #534AB7; }
+
+  .coral  .dot { background: #F5C4B3; border-color: #D85A30; }
+  .coral  .card::before { background: #F5C4B3; }
+  .coral  .time-label { color: #993C1D; }
+  .coral  .card-note { color: #993C1D; }
+
+  .teal   .dot { background: #9FE1CB; border-color: #1D9E75; }
+  .teal   .card::before { background: #9FE1CB; }
+  .teal   .time-label { color: #0F6E56; }
+  .teal   .card-note { color: #0F6E56; }
+
+  .pink   .dot { background: #F4C0D1; border-color: #D4537E; }
+  .pink   .card::before { background: #F4C0D1; }
+  .pink   .time-label { color: #993556; }
+  .pink   .card-note { color: #993556; }
+
+  /* Final celebration card */
+  .item.final .card {
+    background: linear-gradient(135deg, #26215C 0%, #534AB7 60%, #7F77DD 100%);
+    border: none;
+    box-shadow: 0 8px 32px rgba(83,74,183,0.4);
+  }
+
+  .item.final .card::before { background: #FAC775; }
+  .item.final .time-label { color: #CEC5F6; }
+  .item.final .card-title { color: white; font-size: 20px; }
+  .item.final .card-note { color: #AFA9EC; opacity: 1; }
+  .item.final .dot { background: #FAC775; border-color: #EF9F27; width: 20px; height: 20px; left: -45px; top: 6px; }
+
+  .confetti-line {
+    display: flex;
+    gap: 4px;
+    margin-top: 10px;
+    font-size: 18px;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    margin-top: 3rem;
+    animation: fadeUp 0.8s ease 1.2s both;
+  }
+
+  .footer p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--purple);
+    opacity: 0.8;
+  }
+
+  /* Animations */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeRight {
+    from { opacity: 0; transform: translateX(-16px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Reflection box */
+  .reflection-box {
+    margin-top: 12px;
+    background: linear-gradient(135deg, #EEF4FD 0%, #F5F0FD 100%);
+    border-radius: 12px;
+    padding: 14px 16px;
+    border-left: 3px solid #7F77DD;
+  }
+
+  .reflection-heading {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 13px;
+    font-weight: 700;
+    color: #534AB7;
+    margin-bottom: 8px;
+  }
+
+  .reflection-box p {
+    font-size: 12.5px;
+    color: #444;
+    line-height: 1.65;
+    margin-bottom: 8px;
+    font-weight: 300;
+  }
+
+  .reflection-box ul {
+    margin: 0 0 8px 0;
+    padding-left: 16px;
+    list-style: none;
+  }
+
+  .reflection-box ul li {
+    font-size: 12.5px;
+    color: #444;
+    line-height: 1.65;
+    font-weight: 300;
+    margin-bottom: 4px;
+    padding-left: 4px;
+  }
+
+  .reflection-box ul li::before {
+    content: '✦ ';
+    color: #7F77DD;
+    font-size: 9px;
+    vertical-align: middle;
+    margin-right: 4px;
+  }
+
+  .reflection-close {
+    font-weight: 500 !important;
+    color: #534AB7 !important;
+    font-size: 12.5px;
+  }
+
+  .reflection-quote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 12px !important;
+    color: #7F77DD !important;
+    border-top: 1px solid #CEC5F6;
+    padding-top: 8px;
+    margin-top: 4px;
+    margin-bottom: 0 !important;
+  }
+
+  /* Print */
+  @media print {
+    body::before { display: none; }
+    .card:hover { transform: none; }
+    body { background: white; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+
+  <header class="header">
+    <div class="eyebrow">A very special Friday ✦ Your birthday</div>
+    <h1>Happy Birthday,<br><em>Cristina!</em></h1>
+    <p class="subtitle">Here's your perfect day, all wrapped up 🎀</p>
+    <div class="flowers">
+      <span>🌸</span><span>✨</span><span>🎂</span><span>✨</span><span>🌸</span>
+    </div>
+  </header>
+
+  <div class="timeline">
+
+    <div class="item amber">
+      <div class="dot"></div>
+      <div class="card">
+        <div class="time-label">08:00 – 09:00</div>
+        <div class="card-title">Rise &amp; Shine ☀️</div>
+        <div class="card-note">Your birthday morning begins — make it glow. Get ready, then take 30 minutes with your coffee on the balcony ☕</div>
+        <div class="reflection-box">
+          <div class="reflection-heading">A note to your future self 🤍</div>
+          <p>Write a little note to yourself — the version of you who will exist one year from today.</p>
+          <ul>
+            <li>Write about who you are right now. What you're healing from. What you're learning to accept. What you dream about quietly.</li>
+            <li>What kind of life you want to create for yourself.</li>
+            <li>Write down the moments that currently feel like sunlight.</li>
+          </ul>
+          <p class="reflection-close">Then fold it away and read it again next birthday 🤍</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="item green">
+      <div class="dot"></div>
+      <div class="card">
+        <div class="time-label">09:30</div>
+        <div class="card-title">Leave the House! 🌿</div>
+        <div class="card-note">Adventure is calling — time to go</div>
+      </div>
+    </div>
+
+    <div class="item purple">
+      <div class="dot"></div>
+      <div class="card">
+        <div class="time-label">10:00 – 12:30</div>
+        <div class="card-title">Magnesium Float &amp; Massage 💆</div>
+        <div class="card-note">Two and a half hours of total bliss — you deserve every minute</div>
+        <div class="badges">
+          <span class="badge" style="background:#EEEDFE;color:#534AB7;">💆 Massage</span>
+          <span class="badge" style="background:#E6F1FB;color:#185FA5;">🌊 Magnesium Float</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="item coral">
+      <div class="dot"></div>
+      <div class="card">
+        <div class="time-label">13:00 – 13:45</div>
+        <div class="card-title">Lunch 🍽️</div>
+        <div class="card-note">Delicious bites for a birthday queen — just 5 mins from Illinca's school</div>
+      </div>
+    </div>
+
+    <div class="item teal">
+      <div class="dot"></div>
+      <div class="card">
+        <div class="time-label">14:00 – 15:30</div>
+        <div class="card-title">Beach Time with Illinca 🏖️</div>
+        <div class="card-note">Sun, sand &amp; the best company</div>
+      </div>
+    </div>
+
+    <div class="item blue">
+      <div class="dot"></div>
+      <div class="card">
+        <div class="time-label">15:30</div>
+        <div class="card-title">Drive Back Home 🚗</div>
+        <div class="card-note">Recharge — the best is still to come</div>
+      </div>
+    </div>
+
+    <div class="item pink">
+      <div class="dot"></div>
+      <div class="card">
+        <div class="time-label">16:00 – 17:30</div>
+        <div class="card-title">Shower, Make-Up &amp; Get Ready 💄</div>
+        <div class="card-note">Glam up, birthday queen — you're about to shine</div>
+      </div>
+    </div>
+
+    <div class="item purple">
+      <div class="dot"></div>
+      <div class="card">
+        <div class="time-label">18:00</div>
+        <div class="card-title">Tram 2 to Grote Markt 🚃</div>
+        <div class="card-note">The city is waiting for you tonight</div>
+      </div>
+    </div>
+
+    <div class="item final">
+      <div class="dot"></div>
+      <div class="card">
+        <div class="time-label">18:30 onwards</div>
+        <div class="card-title">Drinks, Bites &amp; Dinner 🥂🎉</div>
+        <div class="card-note">Here's to you, Cristina — celebrate the wonderful person you are!</div>
+        <div class="confetti-line">🎊 🌟 🥂 🎂 🌸 ✨ 🎈</div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="footer">
+    <p>"May your day be as beautiful and bright as you are."</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
